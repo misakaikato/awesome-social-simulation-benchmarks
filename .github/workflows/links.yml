@@ -19,5 +19,6 @@ jobs:
       - uses: lycheeverse/lychee-action@v2
         with:
           # 202 (Dataverse) and 403/429 (ICPSR, ANES, ACM DL) are live sites, not dead links
-          args: --no-progress --max-retries 2 --accept 200,202,206,403,429 --exclude-path LICENSE './**/*.md'
+          # nature.com blocks non-browser requests with 503 (WAF); the links work in a browser
+          args: --no-progress --max-retries 2 --accept 200,202,206,403,429 --exclude-path LICENSE --exclude 'nature\.com' './**/*.md'
           fail: true
